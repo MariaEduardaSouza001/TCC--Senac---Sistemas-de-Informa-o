@@ -130,4 +130,4 @@ Itens propostos como extensões do sistema para versões futuras:
 - **Leitura de código de barras** — integração com leitores e balanças eletrônicas
 - **Agente de Inteligência Artificial** — agente LLM para consulta em linguagem natural, alertas inteligentes e análise do negócio
 
-Protótipo do Agente de IA: **[PROJETOLLM.HYDRA](https://github.com/BoruCode/PROJETOLLM.HYDRA)**
+Protótipo do Agente de IA: **[agente-hydra-llm](https://github.com/MariaEduardaSouza001/agente-hydra-llm)**
