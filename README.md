@@ -1,29 +1,47 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/tKcvRIn3)
 [![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=22906892&assignment_repo_type=AssignmentRepo)
 
-# Hydra — Sistema de Gerenciamento de Produtos
+# Sistema Hydra — PDV Web para Controle de Estoque e Vendas
 
-TCC — Senac | Curso de Sistemas de Informação
+**TCC — Bacharelado em Sistemas de Informação | Centro Universitário Senac — São Paulo, 2026**
+
+Alef Kaique Santos Almeida de Araujo · Felipe Claudiano Synthes · Maria Eduarda Leonardo de Souza
+
+Orientador: Prof. José Martinele Alves Silva
 
 ---
 
 ## 📋 Sobre o Projeto
 
-O **Hydra** é um sistema web desenvolvido para o gerenciamento de produtos, controle de lotes e rastreabilidade de movimentações em ambientes que exigem alto rigor operacional. O sistema integra um backend PHP com banco de dados MySQL e um frontend responsivo, publicado como serviço Docker no Render.
+O **Sistema Hydra** é uma aplicação Web de **ponto de venda (PDV)** voltada ao controle de estoque e ao registro de vendas em **micro e pequenos mercados de bairro**. O projeto partiu da constatação de que muitos desses comerciantes ainda controlam produtos e vendas em cadernos, planilhas ou sistemas inadequados, gerando erros operacionais, perdas por falta ou excesso de mercadorias e dificuldade na tomada de decisões.
+
+O objetivo foi reduzir esses erros por meio da **informatização da frente de caixa e do controle de estoque**, fornecendo dados confiáveis para apoiar a gestão do negócio.
 
 ---
 
-## ⚙️ Como o Projeto Funciona
+## ⚙️ Como o Sistema Funciona
 
-O sistema é composto por três camadas principais:
+O sistema é composto por três camadas:
 
 | Camada | Tecnologia | Função |
 |--------|-----------|--------|
-| Frontend | HTML/CSS/JS | Interface do usuário |
-| Backend (API) | PHP | Regras de negócio e endpoints REST |
-| Banco de Dados | MySQL | Persistência de produtos, lotes e movimentações |
+| Frontend | HTML / CSS / JavaScript | Interface acessível via navegador Web |
+| Backend (API REST) | PHP (organizado em camadas) | Regras de negócio e endpoints |
+| Banco de Dados | MySQL | Persistência de produtos, lotes, vendas e usuários |
 
-O frontend e a API convivem no mesmo domínio, servidos por um único container Docker configurado no Render.
+O frontend e a API são servidos no mesmo domínio por um único container **Docker**, publicado no **Render**.
+
+### Funcionalidades principais
+
+- 🛒 **Frente de caixa** — registro de vendas com cálculo de troco e venda por peso (balança)
+- 📦 **Controle de estoque** — cadastro de produtos com lote e validade, baixa automática a cada venda
+- 🔔 **Alertas automáticos** — aviso de estoque mínimo e de produtos próximos ao vencimento
+- 🏷️ **Promoções** — criação e aplicação de descontos
+- ❌ **Cancelamento de vendas** — mediante autorização de usuário com permissão
+- 📊 **Painel gerencial** — relatórios de estoque e histórico de movimentações
+- 👥 **Controle de acesso** — perfis de cargos e permissões (Dono, Gerente, Operador de Caixa)
+- 🔒 **Segurança** — senhas armazenadas de forma irreversível e verificação em duas etapas (2FA)
+- 🏪 **Gestão de filiais** — cadastro e configuração de múltiplas lojas
 
 ---
 
@@ -37,7 +55,8 @@ Consulte o arquivo [COMO-RODAR.md](./COMO-RODAR.md) para instruções detalhadas
 
 1. No Render, selecione **New > Blueprint** e conecte este repositório.
 2. Confirme o runtime **Docker**, o Dockerfile `./Dockerfile` e o contexto `.`.
-3. Crie um banco MySQL externo e configure as variáveis de ambiente:
+   Não configure `yarn start` — o projeto não é uma aplicação Node.
+3. Crie um banco MySQL externo e configure as variáveis de ambiente no serviço:
 
 ```
 DB_HOST=<host do banco>
@@ -50,25 +69,31 @@ DB_NAME=hydra_db
 4. Execute [Hydra.Back/schema.sql](./Hydra.Back/schema.sql) no banco antes do primeiro acesso.
 5. Após o deploy, verifique a rota de saúde: `GET /api/health`
 
-> ⚠️ Nunca inclua senhas ou tokens no código. Configure tudo pelas variáveis de ambiente do serviço no Render.
+> ⚠️ Nunca inclua senhas ou tokens no código. Configure tudo pelas variáveis de ambiente do Render.
 
 ---
 
 ## 📊 Resultados Obtidos
 
-O sistema demonstrou grande potencial nas seguintes frentes:
+### ✅ Testes Automatizados
 
-### ✅ Redução de Erros Operacionais
-Centralização dos cadastros e validação de dados na entrada elimina duplicidades e inconsistências comuns em processos manuais.
+Todos os **27 casos de teste** funcionais foram aprovados, cobrindo os principais fluxos do sistema (cadastro, caixa, estoque, permissões e alertas).
 
-### 📦 Redução de Perda de Produtos
-O controle de lotes com rastreabilidade permite identificar produtos próximos ao vencimento e agir preventivamente, reduzindo o descarte desnecessário.
+### 📋 Avaliação com Usuários
 
-### 💰 Redução de Perda Financeira
-Com maior controle sobre o estoque e movimentações, é possível evitar compras excessivas e identificar desvios com rapidez.
+Foi aplicado um questionário via Microsoft Forms a usuários que utilizaram a aplicação. Resultado:
 
-### 📈 Visão Gerencial
-Relatórios e histórico de movimentações oferecem ao gestor uma visão clara do estado do estoque e do fluxo de produtos, apoiando a tomada de decisão.
+- **Nota média geral de satisfação: 9,77 / 10**
+- Boa aceitação em todas as dimensões avaliadas (usabilidade, funcionalidades, desempenho e segurança)
+
+### 💡 Potencial do Sistema
+
+| Benefício | Descrição |
+|-----------|-----------|
+| ✅ Redução de erros operacionais | Centralização e validação dos dados eliminam inconsistências de registros manuais |
+| 📦 Redução de perda de produtos | Alertas de validade permitem agir preventivamente antes do vencimento |
+| 💰 Redução de perda financeira | Controle preciso de estoque evita compras excessivas e identifica desvios |
+| 📈 Visão gerencial | Relatórios e histórico de movimentações apoiam a tomada de decisão do gestor |
 
 ---
 
@@ -82,28 +107,26 @@ Relatórios e histórico de movimentações oferecem ao gestor uma visão clara 
 
 ---
 
-## 🔭 Trabalhos Futuros
-
-### Agente de IA para o Hydra
-
-Como extensão natural deste projeto, foi desenvolvido um **Agente LLM** capaz de interagir com o sistema Hydra via linguagem natural, automatizando consultas, alertas e sugestões operacionais com base nas regras de negócio.
-
-📂 Repositório do Agente: **[PROJETOLLM.HYDRA](https://github.com/BoruCode/PROJETOLLM.HYDRA)**
-
-O agente utiliza:
-- LangGraph para controle de fluxo
-- BM25 RAG sobre as regras de negócio
-- OpenTelemetry para observabilidade
-- Avaliação automatizada com dataset golden (85% pass^k)
-
----
-
 ## 📁 Estrutura do Repositório
 
 ```
-├── Hydra.Back/        # API PHP e schema do banco
+├── Hydra.Back/        # API PHP e schema do banco de dados
 ├── Hydra.Front/       # Frontend web
 ├── Dockerfile         # Imagem Docker do serviço
 ├── render.yaml        # Configuração de deploy no Render
 └── COMO-RODAR.md      # Guia de execução local
 ```
+
+---
+
+## 🔭 Trabalhos Futuros
+
+Itens propostos como extensões do sistema para versões futuras:
+
+- 💳 **Módulo financeiro e contábil** — controle de fluxo de caixa e relatórios contábeis
+- 🧾 **Módulo fiscal** — emissão de NF-e / NFC-e e obrigações tributárias
+- 👤 **Gestão de clientes** — cadastro e histórico de compras por cliente
+- 📷 **Leitura de código de barras** — integração com leitores e balanças eletrônicas
+- 🤖 **Agente de Inteligência Artificial** — agente LLM para consulta em linguagem natural, alertas inteligentes e análise do negócio
+
+📂 Protótipo do Agente de IA: **[PROJETOLLM.HYDRA](https://github.com/BoruCode/PROJETOLLM.HYDRA)**
