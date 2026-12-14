@@ -3,6 +3,14 @@
 
 # Sistema Hydra — PDV Web para Controle de Estoque e Vendas
 
+![PHP](https://img.shields.io/badge/PHP-8.x-777BB4?style=flat-square&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-banco%20de%20dados-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-container-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Render](https://img.shields.io/badge/deploy-Render-46E3B7?style=flat-square)
+![testes](https://img.shields.io/badge/testes-27%20casos-brightgreen?style=flat-square)
+![satisfação](https://img.shields.io/badge/satisfa%C3%A7%C3%A3o-9%2C77%2F10-blue?style=flat-square)
+![segurança](https://img.shields.io/badge/seguran%C3%A7a-2FA%20%2B%20LGPD-red?style=flat-square)
+
 **TCC — Bacharelado em Sistemas de Informação | Centro Universitário Senac — São Paulo, 2026**
 
 Alef Kaique Santos Almeida de Araujo · Felipe Claudiano Synthes · Maria Eduarda Leonardo de Souza
