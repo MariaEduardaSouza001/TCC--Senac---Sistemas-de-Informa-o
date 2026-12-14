@@ -101,6 +101,7 @@ Foi aplicado um questionário via Microsoft Forms a usuários que utilizaram a a
 
 - Atuação no levantamento de requisitos
 - Definição de regras de negócio
+- Desenvolvimento da arquitetura do sistema
 - Apoio ao desenvolvimento front-end
 - Documentação técnica
 - Validação do sistema
